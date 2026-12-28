@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duko Ecommerce | Cadastro</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><h1>Duko Ecommerce</h1><p>Jogos, consoles e acessórios</p></header>
+<main>
+  <h2>Cadastre seu interesse</h2>
+  <p>Página de testes do Bootcamp. Utilize apenas dados fictícios.</p>
+  <p>Os campos com * são obrigatórios.</p>
+  <!-- Formulário gerado pelo Salesforce e adaptado ao projeto B2C. -->
+  <form action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&amp;orgId=00DgK00000jK2QL" method="POST">
+    <input type="hidden" name="oid" value="00DgK00000jK2QL">
+    <input type="hidden" name="retURL" value="https://fernando-catana-duko.github.io/duko-web-to-lead/obrigado.html">
+    <input type="hidden" name="lead_source" value="Web">
+    <h3>Dados pessoais</h3>
+    <label for="first_name">Nome *</label>
+    <input id="first_name" name="first_name" maxlength="40" required pattern=".*\S.*">
+    <label for="last_name">Sobrenome *</label>
+    <input id="last_name" name="last_name" maxlength="80" required pattern=".*\S.*">
+    <label for="cpf">CPF * (11 números)</label>
+    <input id="cpf" name="00NgK00005cVLcP" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" required>
+    <label for="email">E-mail *</label>
+    <input id="email" name="email" type="email" maxlength="80" required>
+    <label for="mobile">Celular * (DDI + DDD + número)</label>
+    <input id="mobile" name="mobile" type="tel" placeholder="+5518998765432" pattern="\+55[1-9]{2}9[0-9]{8}" maxlength="14" required>
+    <h3>Preferências</h3>
+    <label for="categoria">Categoria de interesse</label>
+    <select id="categoria" name="00NgK00005cVP1h"><option value="">Selecione</option><option>Consoles</option><option>Jogos</option><option>Acessórios</option><option>Gift Cards</option><option>Periféricos</option></select>
+    <label for="canal">Canal de contato preferido</label>
+    <select id="canal" name="00NgK00005cVQQn"><option value="">Selecione</option><option>E-mail</option><option>WhatsApp</option><option>Telefone</option><option>SMS</option></select>
+    <label for="orcamento">Faixa de orçamento</label>
+    <select id="orcamento" name="00NgK00005cVQoz"><option value="">Selecione</option><option>Até R$ 250</option><option>Acima de R$ 250 até R$ 500</option><option>Acima de R$ 500 até R$ 1.000</option><option>Acima de R$ 1.000</option></select>
+    <label class="escolha"><input type="checkbox" name="00NgK00005cVR9x" value="1"> Tenho interesse em pré-vendas</label>
+    <fieldset><legend>Aceita receber marketing por e-mail? *</legend>
+      <label class="escolha"><input type="radio" name="00NgK00005cVtFt" value="1" required> Sim</label>
+      <label class="escolha"><input type="radio" name="00NgK00005cVtFt" value="0" required> Não</label>
+    </fieldset>
+    <button type="submit">Enviar cadastro</button>
+  </form>
+</main>
+<footer>Duko Ecommerce — Projeto de Bootcamp</footer>
+<script>
+  // Define a página de retorno no mesmo diretório do site publicado.
+  document.getElementById('retURL').value = new URL('obrigado.html', window.location.href).href;
+</script>
+</body>
+</html>
