@@ -26,8 +26,22 @@
     <input id="cpf" name="00NgK00005cVLcP" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" required>
     <label for="email">E-mail *</label>
     <input id="email" name="email" type="email" maxlength="80" required>
-    <label for="mobile">Celular * (DDI + DDD + número)</label>
-    <input id="mobile" name="mobile" type="tel" placeholder="+5518998765432" pattern="\+55[1-9]{2}9[0-9]{8}" maxlength="14" required>
+    <label for="celular">Celular (DDD + número) *</label>
+      <div class="campo-celular">
+          <span class="prefixo">+55</span>
+          <input
+              type="tel"
+              id="celular"
+              placeholder="18998765432"
+              maxlength="11"
+              minlength="11"
+              pattern="[0-9]{11}"
+              inputmode="numeric"
+              required
+          >
+      </div>
+
+<input type="hidden" id="mobile" name="mobile">
     <h3>Preferências</h3>
     <label for="categoria">Categoria de interesse</label>
     <select id="categoria" name="00NgK00005cVP1h"><option value="">Selecione</option><option>Consoles</option><option>Jogos</option><option>Acessórios</option><option>Gift Cards</option><option>Periféricos</option></select>
@@ -45,6 +59,17 @@
 </main>
 <footer>Duko Ecommerce — Projeto de Bootcamp</footer>
 <script>
+  const celular = document.getElementById("celular");
+    const mobile = document.getElementById("mobile");
+
+    celular.addEventListener("input", function () {
+        celular.value = celular.value.replace(/\D/g, "");
+        mobile.value = "+55" + celular.value;
+    });
+
+    celular.form.addEventListener("submit", function () {
+        mobile.value = "+55" + celular.value;
+    });
   // Define a página de retorno no mesmo diretório do site publicado.
   document.getElementById('retURL').value = new URL('obrigado.html', window.location.href).href;
 </script>
